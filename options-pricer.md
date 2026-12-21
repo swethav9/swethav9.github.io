@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: default
 title: American Options Pricer
 ---
 
@@ -17,7 +17,7 @@ Layer 1 builds the pricer from first principles and cross-checks three approache
 
 ## Assumptions
 
-- **No dividends:** the dividend yield is set to \(q = 0\), deliberately, so that the first layer isolates the pricing mechanics without a dividend adjustment.
+- **No dividends:** the dividend yield is set to $$q = 0$$, deliberately, so that the first layer isolates the pricing mechanics without a dividend adjustment.
 - **Constant volatility and interest rate:** volatility and the risk-free rate are held constant over the life of the option.
 - **Risk-neutral valuation:** prices are computed as discounted expected payoffs under the risk-neutral measure.
 - **Lognormal underlying:** the underlying price follows geometric Brownian motion, so its terminal distribution is lognormal.
@@ -53,8 +53,8 @@ Delta measures sensitivity to the underlying price, Gamma measures how quickly D
 
 Plotting pricing error against computational effort on log–log axes gives a straight line whose slope is the convergence rate.
 
-- **Monte Carlo:** the fitted slopes are **-0.4926** (call) and **-0.5056** (put), very close to the theoretical \(-1/2\) rate. This is the signature of Monte Carlo error shrinking like \(1/\sqrt{N}\): quadrupling the number of paths only halves the error.
-- **Binomial tree:** the fitted slopes are **-0.9994** (call) and **-1.0005** (put), very close to \(-1\). Tree error shrinks like \(1/N\), so doubling the number of steps roughly halves the error — a faster rate than Monte Carlo for this problem.
+- **Monte Carlo:** the fitted slopes are **-0.4926** (call) and **-0.5056** (put), very close to the theoretical $$-1/2$$ rate. This is the signature of Monte Carlo error shrinking like $$1/\sqrt{N}$$: quadrupling the number of paths only halves the error.
+- **Binomial tree:** the fitted slopes are **-0.9994** (call) and **-1.0005** (put), very close to $$-1$$. Tree error shrinks like $$1/N$$, so doubling the number of steps roughly halves the error — a faster rate than Monte Carlo for this problem.
 
 ### Antithetic variates
 
