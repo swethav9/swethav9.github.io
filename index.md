@@ -10,17 +10,7 @@ My work explores the intersection of stochastic processes, numerical analysis, a
 
 ## Projects
 
-<a class="project-card" href="options-pricer.html">
-  <div class="project-card-text">
-    <h3>American Options Pricing under Stochastic Volatility</h3>
-    <p class="project-tags"><span>Python</span><span>NumPy</span></p>
-    <p>An options pricer built from first principles — Black–Scholes, Monte Carlo with antithetic variates, binomial tree, Greeks, and convergence analysis.</p>
-    <span class="view-project">View project &rarr;</span>
-  </div>
-  <div class="project-card-graph">
-    <img src="https://raw.githubusercontent.com/snickerdoodle-dot/american-options-pricer/main/results/monte_carlo_convergence.png" alt="Monte Carlo convergence graph">
-  </div>
-</a>
+{% include project-card.html %}
 
 <hr class="section-rule">
 
