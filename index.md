@@ -14,7 +14,7 @@ An options pricer built from first principles — Black–Scholes, Monte Carlo w
 
 [Code on GitHub](https://github.com/snickerdoodle-dot/american-options-pricer)
 
-## Say hi {#say-hi}
+## Say hi {#say-hi!}
 
 the best way to reach me is email — let's connect :)
 
