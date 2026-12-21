@@ -1,0 +1,56 @@
+---
+---
+
+@import "minima";
+
+body {
+  background-color: #ECEEF0;
+  color: #1A1D21;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+}
+
+h1, h2, h3, .site-title {
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+a, a:visited {
+  color: #4A5D75;
+}
+
+.wrapper {
+  max-width: 720px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.site-header {
+  border-top: none;
+  border-bottom: 1px solid #D5DAE0;
+}
+
+.site-footer {
+  border-top: 1px solid #D5DAE0;
+}
+
+.site-title, .site-title:visited {
+  color: #1A1D21;
+}
+
+table {
+  border-collapse: collapse;
+  background-color: #F7F8F9;
+}
+
+table th, table td {
+  border: 1px solid #D5DAE0;
+  padding: 8px 12px;
+}
+
+table th {
+  background-color: #F7F8F9;
+}
+
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
