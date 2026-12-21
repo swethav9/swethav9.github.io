@@ -1,8 +1,7 @@
 ---
 layout: home
+title: Swetha Vimalkumar
 ---
-
-# Swetha Vimalkumar
 
 Hi! I am an Applied & Computational Mathematics, and Quantitative Economics student at UC Irvine, with a concentration in Mathematical Finance.
 My work explores the intersection of stochastic processes, numerical analysis, and finance.
