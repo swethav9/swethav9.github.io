@@ -1,6 +1,5 @@
 ---
 layout: home
-title: Swetha Vimalkumar
 ---
 
 # Swetha Vimalkumar
