@@ -3,3 +3,5 @@ theme: minima
 markdown: kramdown
 kramdown:
   math_engine: mathjax
+header_pages:
+  - options-pricer.md
