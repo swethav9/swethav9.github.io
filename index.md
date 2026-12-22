@@ -22,4 +22,4 @@ email: swethavimalkumar [at] gmail [dot] com
 
 linkedin: [linkedin.com/in/swetha-vimalkumar](https://www.linkedin.com/in/swetha-vimalkumar/)
 
-github: [github.com/snickerdoodle-dot](https://github.com/snickerdoodle-dot)
+github: [github.com/swethav9](https://github.com/swethav9)
