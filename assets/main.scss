@@ -143,3 +143,26 @@ table th {
 code, pre {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
+.project-card-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.project-card-actions .view-project {
+  flex-shrink: 0;
+  padding-top: 0.15rem;
+  white-space: nowrap;
+}
+
+.project-card-actions .project-concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.project-card-actions .project-concepts span {
+  margin-right: 0;
+  white-space: nowrap;
+}
