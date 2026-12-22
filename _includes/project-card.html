@@ -1,9 +1,11 @@
 <div class="project-card" markdown="0">
   <div class="project-card-text">
     <h3>American Options Pricing under Stochastic Volatility</h3>
-    <p class="project-tags"><span>Python</span><span>NumPy</span></p>
-    <p>An options pricer built from first principles — Black–Scholes, Monte Carlo with antithetic variates, binomial tree, Greeks, and convergence analysis.</p>
-    <a class="view-project" href="{{ '/options-pricer.html' | relative_url }}">View project &rarr;</a>
+    <p>American options pricer built from first principles. Examined convergence of Monte Carlo simulation and a binomial tree methods to closed-form pricing.</p>
+    <div class="project-card-actions">
+      <a class="view-project" href="{{ '/options-pricer.html' | relative_url }}">View project &rarr;</a>
+      <p class="project-tags project-concepts"><span>Black-Scholes</span><span>antithetic variates</span><span>CRR Binomial tree</span><span>Greeks</span></p>
+    </div>
   </div>
   <div class="project-card-graph">
     <img src="https://raw.githubusercontent.com/snickerdoodle-dot/american-options-pricer/main/results/monte_carlo_convergence.png" alt="Monte Carlo convergence graph">
