@@ -19,7 +19,7 @@ a, a:visited {
 }
 
 .wrapper {
-  max-width: 720px;
+  max-width: 1100px;
   margin-right: auto;
   margin-left: auto;
 }
@@ -166,3 +166,14 @@ code, pre {
   margin-right: 0;
   white-space: nowrap;
 }
+
+@media (min-width: 601px) {
+  .project-card-text {
+    flex: 1 1 52%;
+  }
+
+  .project-card-graph {
+    flex: 1 1 48%;
+  }
+}
+
