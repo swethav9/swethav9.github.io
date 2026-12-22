@@ -9,7 +9,7 @@ title: American Options Pricer
 
 How accurately can an options pricer built from first principles value European and American options, and how do Monte Carlo simulation and a binomial tree converge to the Black–Scholes benchmark as the computational effort increases?
 
-[Code on GitHub](https://github.com/snickerdoodle-dot/american-options-pricer)
+[Code on GitHub](https://github.com/swethav9/american-options-pricer)
 
 ## Layer 1 summary
 
