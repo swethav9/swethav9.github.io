@@ -23,7 +23,7 @@ My finance experience spans real estate consulting, private equity and investmen
 
 the best way to reach me is email — let's connect :)
 
-email: [swethavimalkumar@gmail.com](mailto:swethavimalkumar@gmail.com)
+email: [svimalku@uci.edu](mailto:svimalku@uci.edu)
 
 linkedin: [linkedin.com/in/swetha-vimalkumar](https://www.linkedin.com/in/swetha-vimalkumar/)
 
