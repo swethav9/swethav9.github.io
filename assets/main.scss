@@ -178,17 +178,10 @@ code, pre {
 }
 
 
+
 h1, h2, h3, .site-title {
   font-family: "Fraunces", Georgia, "Times New Roman", Times, serif;
-}
-
-.home .page-heading {
-  font-size: 2.8rem;
-  line-height: 1.15;
-  margin-bottom: 0.75rem;
-}
-
-.home > p:first-of-type {
-  font-size: 1.25rem;
-  line-height: 1.6;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  letter-spacing: -0.01em;
 }
