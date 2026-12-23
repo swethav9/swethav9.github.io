@@ -61,6 +61,23 @@ a, a:visited {
   text-decoration: none;
 }
 
+.home .page-heading,
+.home h1,
+.home h2,
+.home h3,
+.post-content h1,
+.post-content h2,
+.post-content h3 {
+  font-family: "Fraunces", Georgia, "Times New Roman", Times, serif;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+}
+
+.home > p:first-of-type {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
 .project-card {
   position: relative;
   cursor: pointer;
