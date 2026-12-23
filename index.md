@@ -10,7 +10,7 @@ My work explores the intersection of stochastic processes, numerical analysis, a
 
 ## About
 
-I'm a student at UC Irvine studying Applied & Computational Mathematics with a concentration in Mathematical Finance, alongside Quantitative Economics, graduating in June 2028. I'm especially interested in stochastic processes, numerical analysis, and finance, and in how mathematical models can be used to understand financial problems. That interest shapes my current research on an options pricer, where I've been examining how Monte Carlo simulation and binomial tree methods compare with closed-form pricing under stochastic volatility.
+My finance experience spans real estate consulting, private equity and investments, and risk management. But I've been thinking a lot more quantitatively about decision-making, in finance and otherwise. When I'm not doing math, you'll probably find me sitting down with a good book.
 
 <hr class="section-rule">
 
