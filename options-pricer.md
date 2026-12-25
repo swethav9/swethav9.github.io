@@ -21,9 +21,9 @@ I then investigate if, under different volatility constraints and market conditi
 
 I first started with a constant-volatility model to find benchmark values and optimal exercise, and measure numerical convergence before adding in stochastic volatility and regression layers. 
 
-\[
+$$
 dS_t=rS_t\,dt+\sigma S_t\,dW_t^{\mathbb Q}
-\]
+$$
 
 ## results from base inputs
 
