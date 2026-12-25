@@ -20,11 +20,32 @@ I then investigate if, under different volatility constraints and market conditi
 - **frictionless market:** assume no taxes, bid-ask spreads, transaction costs, or any other outside costs that cause friction.
 
 I first started with a constant-volatility model to find benchmark values and optimal exercise, and measure numerical convergence before adding in stochastic volatility and regression layers. 
-
+Using GBM to model stock growth + Brownian incremental uncertainty:
 $$
 dS_t=rS_t\,dt+\sigma S_t\,dW_t^{\mathbb Q}
-$$
+$$ , giving terminal solution to be 
+\[
+S_T=S_0\exp\left[
+\left(r-\frac{\sigma^2}{2}\right)T+
+\sigma\sqrt T Z
+\right],
+\qquad Z\sim\mathcal N(0,1)
+\]
 
+with Ito's lemma correction term for exponential symmetric random shocks. This preserves the expected growth rate: \[
+\mathbb E^{\mathbb Q}[S_T]=S_0e^{rT}
+\]
+\[\operatorname{Median}(S_T)
+=S_0e^{(r-\sigma^2/2)T}
+\], 
+as \(\sigma\to0\), \[
+\operatorname{Median}(S_T)
+=S_0e^{(r-\sigma^2/2)T}
+\] \(\sigma\to0\) \[
+\mathbb E^{\mathbb Q}[S_T]=S_0e^{rT}
+\]
+
+Under
 ## results from base inputs
 
 | Method | Call | Put | American put |
