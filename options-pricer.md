@@ -26,20 +26,20 @@ dS_t=rS_t\,dt+\sigma S_t\,dW_t^{\mathbb Q}
 $$ , 
 giving terminal solution to be
 $$
-\[
 S_T=S_0\exp\left[
 \left(r-\frac{\sigma^2}{2}\right)T+
 \sigma\sqrt T Z
 \right],
 \qquad Z\sim\mathcal N(0,1)
-\]
 $$
-with Ito's lemma correction term for exponential symmetric random shocks. This preserves the expected growth rate: \[
-\mathbb E^{\mathbb Q}[S_T]=S_0e^{rT}
-\]
-\[\operatorname{Median}(S_T)
+
+with Ito's lemma correction term for exponential symmetric random shocks. This preserves the expected growth rate:
+$$\mathbb E^{\mathbb Q}[S_T]=S_0e^{rT}$$
+
+$$\operatorname{Median}(S_T)
 =S_0e^{(r-\sigma^2/2)T}
-\], 
+$$, 
+
 as \(\sigma\to0\), \[
 \operatorname{Median}(S_T)
 =S_0e^{(r-\sigma^2/2)T}
