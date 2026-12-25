@@ -1,6 +1,6 @@
 ---
 layout: default
-title: American Options Pricer
+title: American Options Pricing and Method Convergence
 ---
 
 # Pricing American Options
