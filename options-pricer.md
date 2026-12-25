@@ -3,27 +3,29 @@ layout: default
 title: American Options Pricing and Method Convergence
 ---
 
-# Pricing American Options
+## Model Setup and Central Ideas: GBM and risk-neutral pricing
 
-## Research question
-
-How accurately can an options pricer built from first principles value European and American options, and how do Monte Carlo simulation and a binomial tree converge to the Black–Scholes benchmark as the computational effort increases?
+When building this pricer, I wanted to not only model value American options (early exercise flexibility), but also see how different numerical methods approximate that value by modeling convergence to Black-Scholes benchmarks as N increases. The two methods I investigate in Python are Monte Carlo with antithetic variates, and the Cox-Ross-Rubinstein binomial tree method.
 
 [Code on GitHub](https://github.com/swethav9/american-options-pricer)
 
-## Layer 1 summary
-
-Layer 1 builds the pricer from first principles and cross-checks three approaches against one another: the closed-form Black–Scholes formula, Monte Carlo simulation with antithetic variates, and a Cox–Ross–Rubinstein (CRR) binomial tree. The tree also handles American exercise, so it can measure the early-exercise premium that the European closed form cannot capture. Greeks and convergence analysis are used to check not only the prices themselves, but also their sensitivities and the rate at which each numerical method approaches the benchmark.
+I then investigate if, under different volatility constraints and market conditions, boundary-weighted regression improves the out-of-sample pricing accuracy and efficiency of LSMC for American puts under stochastic volatility. 
 
 ## Assumptions
 
-- **No dividends:** the dividend yield is set to $$q = 0$$, deliberately, so that the first layer isolates the pricing mechanics without a dividend adjustment.
-- **Constant volatility and interest rate:** volatility and the risk-free rate are held constant over the life of the option.
-- **Risk-neutral valuation:** prices are computed as discounted expected payoffs under the risk-neutral measure.
-- **Lognormal underlying:** the underlying price follows geometric Brownian motion, so its terminal distribution is lognormal.
-- **No frictions:** there are no transaction costs, taxes, bid–ask spreads, or other market frictions, and trading is assumed to be continuous and frictionless.
+- **no dividends:** dividend yield $$q = 0$$ initially to isolate out the need for dividend adjustments.
+- **constant interest rate:** Initially, held constant over life of the option.
+- **risk-neutral valuation:** prices computed as discounted expected payoffs under the risk-neutral measure (Q).
+- **lognormal underlying:** the underlying price follows geometric Brownian motion. The terminal distribution is lognormal.
+- **frictionless market:** assume no taxes, bid-ask spreads, transaction costs, or any other outside costs that cause friction.
 
-## Headline results
+I first started with a constant-volatility model to find benchmark values and optimal exercise, and measure numerical convergence before adding in stochastic volatility and regression layers. 
+
+\[
+dS_t=rS_t\,dt+\sigma S_t\,dW_t^{\mathbb Q}
+\]
+
+## results from base inputs
 
 | Method | Call | Put | American put |
 | --- | ---: | ---: | ---: |
