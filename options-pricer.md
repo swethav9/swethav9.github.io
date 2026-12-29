@@ -3,7 +3,7 @@ layout: default
 title: American Options Pricing and Method Convergence
 ---
 
-## Central Ideas: GBM and risk-neutral pricing
+## understanding the math behind GBM and risk-neutral pricing
 
 When building this pricer, I wanted to not only model value American options (early exercise flexibility), but also see how different numerical methods approximate that value by modeling convergence to Black-Scholes benchmarks as N increases. The two methods I investigate in Python are Monte Carlo with antithetic variates, and the Cox-Ross-Rubinstein binomial tree method.
 
@@ -15,9 +15,7 @@ I then investigate the different volatility constraints and market conditions un
 I first started with a constant-volatility model to find benchmark values and optimal exercise, and measure numerical convergence before adding in stochastic volatility and regression layers. 
 I modeled the stock using geometric Brownian motion (GBM) under the risk-neutral measure $$\mathbb{Q}$$:
 
-$$
-dS_t = rS_t\,dt + \sigma S_t\,dW_t^{\mathbb{Q}}
-$$
+$$dS_t = rS_t\,dt + \sigma S_t\,dW_t^{\mathbb{Q}}$$
 
 - the first term deals with expected growth over an infinitesimal interval (so pseudo-continuous); the second adds uncertainty through a Brownian increment with variance $$dt$$.
 - the drift $$r$$ is the risk-free rate, with underlying's real-world E(return) not part of the equation. Under Black–Scholes, the possibility of dynamic hedging removes exposure to underlying's random movement. The portfolio is thus locally riskless.
@@ -31,22 +29,28 @@ $$\mathbb{E}^{\mathbb{Q}}[S_T] = S_0 e^{rT}$$ is thus preserved. As $$\sigma \to
 
 - with ($$q = 0$$) and a nonnegative $$r$$, we get $$C_A = C_E$$ for calls, which I will use to validate model outputs. This also isolates the put exercise model by removing dividend-driven early exercise.
   
-### Black–Scholes pricing
-I implemented Black–Scholes first, as an independent analytical benchmark to measure the errors of every numerical method after it. The exact European prices are
-$$
-C_E = S_0\Phi(d_1) - Ke^{-rT}\Phi(d_2), \qquad P_E = Ke^{-rT}\Phi(-d_2) - S_0\Phi(-d_1)
-$$
-where
-$$
-d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)T}{\sigma\sqrt{T}}, \qquad d_2 = d_1 - \sigma\sqrt{T}
-$$
-The quantity $$d_2$$ measures the expected log-price position relative to the strike in standard-deviation units: current log-moneyness plus expected log-growth, divided by uncertainty accumulated over the option's life. Since log prices are normal, $$\Phi(d_2) = \mathbb{Q}(S_T > K)$$ is the risk-neutral probability of finishing in the money. The gap between $$d_1$$ and $$d_2$$ comes from the two legs of the payoff: the strike payment is fixed whenever the option finishes in the money, but the stock received is worth more the further above the strike it finishes. Weighting outcomes by terminal stock price shifts the argument by $$\sigma\sqrt{T}$$, producing $$d_1$$ — which is also why $$\Phi(d_1)$$ is the call's Delta. The formula reads as: present value of stock received on exercise, minus present value of strike paid.
-My benchmark ($$S_0 = K = 100$$, $$r = 5\%$$, $$\sigma = 20\%$$, $$T = 1$$) gives European call 10.4506 and put 5.5735. I checked put–call parity independently:
-$$
-C_E - P_E = S_0 - Ke^{-rT} = 4.8771
-$$
-Both sides match. Parity is a no-arbitrage identity — portfolios with identical terminal payoffs have identical present values — and it stays valid under stochastic volatility even when the Black–Scholes formulas no longer apply, so it remains a check in later layers.
-3. Monte Carlo pricing
+### black–scholes pricing
+
+I used the Black-Scholes pricing as a benchmark to measure errors of the numerical method I implemented. 
+
+Exact European prices:
+$$C_E = S_0\Phi(d_1) - Ke^{-rT}\Phi(d_2), \qquad P_E = Ke^{-rT}\Phi(-d_2) - S_0\Phi(-d_1)$$
+
+- $$d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)T}{\sigma\sqrt{T}}: current log-moneyness + expected log-growth, divided by all uncertainty over the option's life
+- $$d_2 = d_1 - \sigma\sqrt{T}$$: expected log-price position relative to the strike in standard-deviation units
+
+With normal log prices, $$\Phi(d_2) = \mathbb{Q}(S_T > K)$$ 
+
+The difference between $$d_1$$ and $$d_2$$ comes from the two parts of the payoff: the strike payment is fixed, but the stock received is worth more the further above the strike it finishes. So when weighing outcomes by terminal stock price, it shifts by $$\sigma\sqrt{T}$$, giving $$d_1$$. This is also why $$\Phi(d_1)$$ is the call's Delta. 
+
+My benchmark ($$S_0 = K = 100$$, $$r = 5\%$$, $$\sigma = 20\%$$, $$T = 1$$) give European call = 10.4506, European put = 5.5735. 
+
+I checked put–call parity independently: $$C_E - P_E = S_0 - Ke^{-rT} = 4.8771$$ (both sides)
+
+This stays valid under stochastic volatility even when the Black–Scholes formulas no longer apply. I use this identity as a check for later layers.
+
+### monte carlo pricing
+
 Black–Scholes evaluates the European pricing expectation analytically. I implemented Monte Carlo to estimate the same expectation in a framework that can later accommodate stochastic volatility and path-dependent exercise decisions. Under risk-neutral valuation,
 $$
 V_0 = \mathbb{E}^{\mathbb{Q}}\left[e^{-rT} g(S_T)\right]
