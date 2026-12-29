@@ -23,9 +23,7 @@ $$
 - the drift $$r$$ is the risk-free rate, with underlying's real-world E(return) not part of the equation. Under Black–Scholes, the possibility of dynamic hedging removes exposure to underlying's random movement. The portfolio is thus locally riskless.
 - exact terminal solution is
   
-$$
-S_T = S_0 \exp\left[\left(r - \tfrac{1}{2}\sigma^2\right)T + \sigma\sqrt{T}Z\right], \qquad Z \sim \mathcal{N}(0,1)
-$$
+$$S_T = S_0 \exp\left[\left(r - \tfrac{1}{2}\sigma^2\right)T + \sigma\sqrt{T}Z\right], \qquad Z \sim \mathcal{N}(0,1)$$
 $$-\tfrac{1}{2}\sigma^2$$ term is the Itô correction. This reduces the positive skew of the distribution from exponentiating symmetric shocks.  
 
 $$\mathbb{E}^{\mathbb{Q}}[S_T] = S_0 e^{rT}$$ is thus preserved. As $$\sigma \to 0$$, stock growth is deterministic.
