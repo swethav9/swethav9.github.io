@@ -36,7 +36,7 @@ I used the Black-Scholes pricing as a benchmark to measure errors of the numeric
 Exact European prices:
 $$C_E = S_0\Phi(d_1) - Ke^{-rT}\Phi(d_2), \qquad P_E = Ke^{-rT}\Phi(-d_2) - S_0\Phi(-d_1)$$
 
-- $$d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)T}{\sigma\sqrt{T}}: current log-moneyness + expected log-growth, divided by all uncertainty over the option's life
+- $$d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)T}{\sigma\sqrt{T}}$$: current log-moneyness + expected log-growth, divided by all uncertainty over the option's life
 - $$d_2 = d_1 - \sigma\sqrt{T}$$: expected log-price position relative to the strike in standard-deviation units
 
 With normal log prices, $$\Phi(d_2) = \mathbb{Q}(S_T > K)$$ 
