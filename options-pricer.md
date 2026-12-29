@@ -24,6 +24,7 @@ $$
 - exact terminal solution is
   
 $$S_T = S_0 \exp\left[\left(r - \tfrac{1}{2}\sigma^2\right)T + \sigma\sqrt{T}Z\right], \qquad Z \sim \mathcal{N}(0,1)$$
+
 $$-\tfrac{1}{2}\sigma^2$$ term is the Itô correction. This reduces the positive skew of the distribution from exponentiating symmetric shocks.  
 
 $$\mathbb{E}^{\mathbb{Q}}[S_T] = S_0 e^{rT}$$ is thus preserved. As $$\sigma \to 0$$, stock growth is deterministic.
