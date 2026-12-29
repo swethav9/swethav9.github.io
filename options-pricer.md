@@ -14,18 +14,24 @@ I then investigate the different volatility constraints and market conditions un
 ### setting up the model
 I first started with a constant-volatility model to find benchmark values and optimal exercise, and measure numerical convergence before adding in stochastic volatility and regression layers. 
 I modeled the stock using geometric Brownian motion (GBM) under the risk-neutral measure $$\mathbb{Q}$$:
+
 $$
 dS_t = rS_t\,dt + \sigma S_t\,dW_t^{\mathbb{Q}}
 $$
-The first term is expected growth over an infinitesimal interval; the second adds uncertainty through a Brownian increment with variance $$dt$$. Multiplying both by $$S_t$$ makes this proportional, so $$\sigma$$ is volatility of percentage returns and prices stay positive.
-The drift is the risk-free rate $$r$$. Under the Black–Scholes assumptions, dynamic hedging eliminates exposure to the stock's random movement, creating a locally riskless portfolio that must earn the risk-free rate — so the stock's real-world expected return drops out of the pricing problem. An option's price is a replication cost, not a forecast.
-The exact terminal solution is
+
+- the first term deals with expected growth over an infinitesimal interval (so pseudo-continuous); the second adds uncertainty through a Brownian increment with variance $$dt$$.
+- the drift $$r$$ is the risk-free rate, with underlying's real-world E(return) not part of the equation. Under Black–Scholes, the possibility of dynamic hedging removes exposure to underlying's random movement. The portfolio is thus locally riskless.
+- exact terminal solution is
+  
 $$
 S_T = S_0 \exp\left[\left(r - \tfrac{1}{2}\sigma^2\right)T + \sigma\sqrt{T}Z\right], \qquad Z \sim \mathcal{N}(0,1)
 $$
-The $$-\tfrac{1}{2}\sigma^2$$ term is the Itô correction. Exponentiating symmetric shocks produces a positively skewed distribution where large positive outcomes pull the arithmetic mean up; the correction offsets this, preserving $$\mathbb{E}^{\mathbb{Q}}[S_T] = S_0 e^{rT}$$ while the median falls as volatility rises. As $$\sigma \to 0$$, the stock follows a deterministic growth path.
-I deliberately excluded dividends throughout ($$q = 0$$). With nonnegative rates this gives the exact identity $$C_A = C_E$$ for calls — an extra validation check — and removes dividend-driven early exercise, isolating the put exercise problem I actually want to study.
+$$-\tfrac{1}{2}\sigma^2$$ term is the Itô correction. This reduces the positive skew of the distribution from exponentiating symmetric shocks.  
 
+$$\mathbb{E}^{\mathbb{Q}}[S_T] = S_0 e^{rT}$$ is thus preserved. As $$\sigma \to 0$$, stock growth is deterministic.
+
+- with ($$q = 0$$) and a nonnegative $$r$$, we get $$C_A = C_E$$ for calls, which I will use to validate model outputs. This also isolates the put exercise model by removing dividend-driven early exercise.
+  
 ### Black–Scholes pricing
 I implemented Black–Scholes first, as an independent analytical benchmark to measure the errors of every numerical method after it. The exact European prices are
 $$
