@@ -66,13 +66,20 @@ $$\widehat{SE}(\hat{V}_N) = \frac{s_Y}{\sqrt{N}}, \qquad where CI_{95\%} = \hat{
 Standard deviation $$s_Y$$ shows dispersion across individual payoffs, while $$\widehat{SE}$$ measures mean uncertainty. The intervals show sampling uncertainty conditional on the model.
 
 ### monte carlo convergence research
-A single simulated price landing close to Black–Scholes is weak evidence of accuracy. I wanted to know how reliably pricing errors decrease as computational effort increases. For independent payoffs with variance $$\sigma_Y^2$$, the variance of the sample mean is $$\sigma_Y^2/N$$, so
-$$
-SE(\hat{V}_N) = \frac{\sigma_Y}{\sqrt{N}} = O(N^{-1/2})
-$$
-Independent sampling errors partially cancel when averaged — and the square root is expensive: halving the standard error requires quadrupling the paths. Fitting a log–log regression of standard error against path count, my estimated slopes were −0.4984 for calls and −0.4989 for puts, against the theoretical −0.5.
-But the factor $$1/\sqrt{N}$$ is already built into the standard-error formula, so matching that slope is only partial validation. I therefore also measured root mean squared error across independent repetitions against the analytical benchmark. With 20 repetitions, RMSE slopes were −0.4903 for calls and −0.4358 for puts; increasing to 100 repetitions moved the put slope closer to −0.5, showing how much sampling variability there is in estimating convergence itself. At 500,000 paths, mean prices were within roughly 0.04–0.05% of Black–Scholes.
-This precision-versus-accuracy distinction is the point. In LSMC, more evaluation paths can produce an extremely precise estimate of a suboptimal exercise policy while leaving systematic regression bias untouched.
+I wanted to know how reliably pricing errors decrease as computational effort increases. For i.i.d payoffs with variance $$\sigma_Y^2$$, 
+
+$$\sigma_Y^2/N$$
+
+$SE(\hat{V}_N) = \frac{\sigma_Y}{\sqrt{N}} = O(N^{-1/2})$$
+
+Independent sampling errors only partially cancel when averaged, and halving the square root requires quadrupling the number of paths. Fitting a log–log regression of SE against path count, my estimated slopes were −0.4984 for calls and −0.4989 for puts, against the theoretical −0.5.
+
+But since the $$1/\sqrt{N}$$ is already part the standard-error formula, approximating the theoretical value is only partial validation. So I also measured RMSE across independent repetitions against the analytical benchmark.
+- At 20 repetitions, RMSE slopes were −0.4903 for calls and −0.4358 for puts
+- At 100 reps, the put slope were closer to −0.5.
+- At 500,000 paths, mean prices were within roughly 0.04–0.05% of Black–Scholes.
+  
+This makes he distinction between precision and accuracy. In LSMC, more evaluation paths will give an extremely precise estimate of a suboptimal exercise policy while leaving systematic regression bias untouched.
 
 ### Antithetic variates and variance reduction
 Monte Carlo's convergence cost motivated a first variance-reduction experiment: can I reduce estimator variance at the same number of payoff evaluations? Since the normal distribution is symmetric, both $$Z$$ and $$-Z$$ are valid shocks, so I generated paired terminal prices from opposite shocks and averaged each pair's discounted payoffs into a single observation $$A_i = (Y_i^+ + Y_i^-)/2$$. A favourable move for one leg is generally unfavourable for its pair, and the resulting negative covariance reduces the variance of the average:
