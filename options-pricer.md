@@ -57,7 +57,7 @@ Under risk-neutral valuation:
 $$V_0 = \mathbb{E}^{\mathbb{Q}}\left[e^{-rT} g(S_T)\right]$$
 
 From the geometric Brownian motion solution, I generated $$N$$ independent terminal prices, and averaged their discounted (to get present value terms) payoffs:
-$$\hat{V}N = \frac{1}{N}\sum{i=1}^{N} Y_i, \qquad Y_i = e^{-rT} g(S_T^{(i)})$$
+$$\hat{V}_N = \frac{1}{N}\sum_{i=1}^{N} Y_i, \qquad Y_i = e^{-rT} g(S_T^{(i)})$$
 
 Since European vanilla payoffs depend only on the terminal price and are not path-dependent, I sampled directly from GBM to eliminate time-discretization error. This estimator is unbiased, with uncertainty from finite sampling that can be quantified with the standard error and 95% confidence intervals.
 
