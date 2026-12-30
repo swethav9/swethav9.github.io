@@ -82,7 +82,7 @@ But since the $$1/\sqrt{N}$$ is already part the standard-error formula, approxi
   
 This makes the distinction between precision and accuracy. In LSMC, more evaluation paths will give an extremely precise estimate of a suboptimal exercise policy while leaving systematic regression bias untouched.
 
-### Antithetic variates and variance reduction
+### antithetic variates & variance reduction
 
 After realizing Monte Carlo's the cost of convergence, I used antithetic variates for variance reduction at the same number of payoff evaluations.
 
@@ -101,16 +101,16 @@ Again with 10,000 paths:
 
 This is the kind of efficiency improvement I wanted to investigate through boundary-weighted regression.
 
-### American options and the binomial tree
-American options add a decision: at every moment, the holder must judge whether exercising beats retaining the remaining optionality. Mathematically this is an optimal stopping problem,
-$$
-V_0^A = \sup_{\tau \in \mathcal{T}_{[0,T]}} \mathbb{E}^{\mathbb{Q}}\left[e^{-r\tau} g(S_\tau)\right]
-$$
-where the stopping time $$\tau$$ must be chosen using only information available at that time — picking the best exercise date after seeing a whole simulated path would be look-ahead bias.
-I implemented a Cox–Ross–Rubinstein (CRR) binomial tree, solving a discrete approximation by backward induction. Dividing maturity into $$n$$ steps of $$\Delta t = T/n$$, the up and down factors are
-$$
-u = e^{\sigma\sqrt{\Delta t}}, \qquad d = e^{-\sigma\sqrt{\Delta t}}
-$$
+### american options and the binomial tree
+
+Now with American options, the holder must decide if exercising beats retaining the remaining optionality. Mathematically, this is an optimal stopping problem.
+
+$$V_0^A = \sup_{\tau \in \mathcal{T}_{[0,T]}} \mathbb{E}^{\mathbb{Q}}\left[e^{-r\tau} g(S_\tau)\right]$$
+
+Stopping time $$\tau$$ is decided using only historical information, not the whole simulated path (look-ahead bias). 
+
+I modeled this with a Cox–Ross–Rubinstein binomial tree, solving the discrete approximation by backward induction. Dividing maturity into $$n$$ steps of $$\Delta t = T/n$$, the price fluctuates either up or down at each step, by a factor of $$u = e^{\sigma\sqrt{\Delta t}}$$ or $$d = e^{-\sigma\sqrt{\Delta t}}$$.
+
 producing log-price moves of magnitude $$\sigma\sqrt{\Delta t}$$ that match GBM's variance over one interval to leading order. Their reciprocal relationship ($$ud = 1$$) makes the tree recombine: up-then-down reaches the same node as down-then-up. The risk-neutral up probability,
 $$
 p = \frac{e^{r\Delta t} - d}{u - d},
