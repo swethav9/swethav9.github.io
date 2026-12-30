@@ -71,7 +71,7 @@ I wanted to know how reliably pricing errors decrease as computational effort in
 
 $$\sigma_Y^2/N$$
 
-$SE(\hat{V}_N) = \frac{\sigma_Y}{\sqrt{N}} = O(N^{-1/2})$$
+$$SE(\hat{V}_N) = \frac{\sigma_Y}{\sqrt{N}} = O(N^{-1/2})$$
 
 Independent sampling errors only partially cancel when averaged, and halving the square root requires quadrupling the number of paths. Fitting a log–log regression of SE against path count, my estimated slopes were −0.4984 for calls and −0.4989 for puts, against the theoretical −0.5.
 
