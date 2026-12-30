@@ -51,21 +51,21 @@ This stays valid under stochastic volatility even when the Black–Scholes formu
 
 ### monte carlo pricing
 
-Black–Scholes evaluates the European pricing expectation analytically. I implemented Monte Carlo to estimate the same expectation in a framework that can later accommodate stochastic volatility and path-dependent exercise decisions. Under risk-neutral valuation,
-$$
-V_0 = \mathbb{E}^{\mathbb{Q}}\left[e^{-rT} g(S_T)\right]
-$$
-I generated $$N$$ independent terminal prices from the exact GBM solution and averaged their discounted payoffs:
-$$
-\hat{V}N = \frac{1}{N}\sum{i=1}^{N} Y_i, \qquad Y_i = e^{-rT} g(S_T^{(i)})
-$$
-Each path is one possible future outcome; discounting puts it in present-value terms, and averaging approximates the expectation. Because European vanilla payoffs depend only on the terminal price, sampling directly from the GBM distribution eliminates time-discretisation error — the estimator is unbiased under the model, with uncertainty only from finite sampling. I quantified that uncertainty with the standard error and approximate 95% confidence intervals:
-$$
-\widehat{SE}(\hat{V}_N) = \frac{s_Y}{\sqrt{N}}, \qquad CI_{95\%} = \hat{V}_N \pm 1.96\,\widehat{SE}(\hat{V}_N)
-$$
-The standard deviation $$s_Y$$ measures dispersion across individual payoffs; the standard error measures uncertainty in their mean. These intervals capture sampling uncertainty conditional on the model — not model misspecification, and not errors from estimating an exercise policy. That distinction becomes central later.
+While Black–Scholes evaluates expected European pricing in a closed form analytically, Monte Carlo can make the same estimation in a broader framework. I used Monte Carlo to later accommodate stochastic volatility and path-dependent exercise decision-making. 
 
-### Monte Carlo convergence research
+Under risk-neutral valuation: 
+$$V_0 = \mathbb{E}^{\mathbb{Q}}\left[e^{-rT} g(S_T)\right]$$
+
+From the geometric Brownian motion solution, I generated $$N$$ independent terminal prices, and averaged their discounted (to get present value terms) payoffs:
+$$\hat{V}N = \frac{1}{N}\sum{i=1}^{N} Y_i, \qquad Y_i = e^{-rT} g(S_T^{(i)})$$
+
+Since European vanilla payoffs depend only on the terminal price and are not path-dependent, I sampled directly from GBM to eliminate time-discretization error. This estimator is unbiased, with uncertainty from finite sampling that can be quantified with the standard error and 95% confidence intervals.
+
+$$\widehat{SE}(\hat{V}_N) = \frac{s_Y}{\sqrt{N}}, \qquad where CI_{95\%} = \hat{V}_N \pm 1.96\,\widehat{SE}(\hat{V}_N)$$
+
+Standard deviation $$s_Y$$ shows dispersion across individual payoffs, while $$\widehat{SE}$$ measures mean uncertainty. The intervals show sampling uncertainty conditional on the model.
+
+### monte carlo convergence research
 A single simulated price landing close to Black–Scholes is weak evidence of accuracy. I wanted to know how reliably pricing errors decrease as computational effort increases. For independent payoffs with variance $$\sigma_Y^2$$, the variance of the sample mean is $$\sigma_Y^2/N$$, so
 $$
 SE(\hat{V}_N) = \frac{\sigma_Y}{\sqrt{N}} = O(N^{-1/2})
