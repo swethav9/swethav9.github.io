@@ -61,7 +61,7 @@ $$\hat{V}_N = \frac{1}{N}\sum_{i=1}^{N} Y_i, \qquad Y_i = e^{-rT} g(S_T^{(i)})$$
 
 Since European vanilla payoffs depend only on the terminal price and are not path-dependent, I sampled directly from GBM to eliminate time-discretization error. This estimator is unbiased, with uncertainty from finite sampling that can be quantified with the standard error and 95% confidence intervals.
 
-$$\widehat{SE}(\hat{V}_N) = \frac{s_Y}{\sqrt{N}}, \qquad where CI_{95\%} = \hat{V}_N \pm 1.96\,\widehat{SE}(\hat{V}_N)$$
+$$\widehat{SE}(\hat{V}_N) = \frac{s_Y}{\sqrt{N}}, \qquad CI_{0.95} = \hat{V}_N \pm 1.96\,\widehat{SE}(\hat{V}_N)$$
 
 Standard deviation $$s_Y$$ shows dispersion across individual payoffs, while $$\widehat{SE}$$ measures mean uncertainty. The intervals show sampling uncertainty conditional on the model.
 
