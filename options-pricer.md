@@ -66,6 +66,7 @@ $$\widehat{SE}(\hat{V}_N) = \frac{s_Y}{\sqrt{N}}, \qquad CI_{0.95} = \hat{V}_N \
 Standard deviation $$s_Y$$ shows dispersion across individual payoffs, while $$\widehat{SE}$$ measures mean uncertainty. The intervals show sampling uncertainty conditional on the model.
 
 ### monte carlo convergence research
+
 I wanted to know how reliably pricing errors decrease as computational effort increases. For i.i.d payoffs with variance $$\sigma_Y^2$$, 
 
 $$\sigma_Y^2/N$$
@@ -79,15 +80,27 @@ But since the $$1/\sqrt{N}$$ is already part the standard-error formula, approxi
 - At 100 reps, the put slope were closer to −0.5.
 - At 500,000 paths, mean prices were within roughly 0.04–0.05% of Black–Scholes.
   
-This makes he distinction between precision and accuracy. In LSMC, more evaluation paths will give an extremely precise estimate of a suboptimal exercise policy while leaving systematic regression bias untouched.
+This makes the distinction between precision and accuracy. In LSMC, more evaluation paths will give an extremely precise estimate of a suboptimal exercise policy while leaving systematic regression bias untouched.
 
 ### Antithetic variates and variance reduction
-Monte Carlo's convergence cost motivated a first variance-reduction experiment: can I reduce estimator variance at the same number of payoff evaluations? Since the normal distribution is symmetric, both $$Z$$ and $$-Z$$ are valid shocks, so I generated paired terminal prices from opposite shocks and averaged each pair's discounted payoffs into a single observation $$A_i = (Y_i^+ + Y_i^-)/2$$. A favourable move for one leg is generally unfavourable for its pair, and the resulting negative covariance reduces the variance of the average:
-$$
-\mathrm{Var}(A_i) = \frac{\sigma_Y^2}{2}(1 + \rho_Y)
-$$
-Here $$\rho_Y$$ is the correlation between paired payoffs. The shocks are perfectly negatively correlated, but the nonlinear payoff prevents perfect cancellation. With $$M = N/2$$ independent pairs, the standard error divides by $$\sqrt{M}$$, not $$\sqrt{N}$$ — a detail that matters for honest reporting.
-The 10,000-path experiment produced variance reductions of 49.56% for calls and 42.31% for puts; across the full convergence experiment, averages were about 50.29% and 41.55%, corresponding to standard-error reductions of roughly 29% and 24%. Crucially, the convergence slope stayed at approximately −0.5: antithetic pairing shrinks the constant multiplying the error rate, shifting the log–log error curve down without steepening it. Greater precision at the same budget, same asymptotic order. This is my first concrete example of the kind of efficiency improvement I will investigate through boundary-weighted regression.
+
+After realizing Monte Carlo's the cost of convergence, I used antithetic variates for variance reduction at the same number of payoff evaluations.
+
+Since the normal distribution is symmetric, both $$Z$$ and $$-Z$$ are valid shocks. Thus, we can paire terminal prices from opposite shocks, and average each pair's discounted payoffs into a single observation $$A_i = (Y_i^+ + Y_i^-)/2$$. The negative covariance of $$Y_i^+$$ and $$Y_i^-$$ reduces the variance of their averages:
+
+$$\mathrm{Var}(A_i) = \frac{\sigma_Y^2}{2}(1 + \rho_Y)$$, where $$\rho_Y$$ is correlation between paired payoffs
+
+The shocks are perfectly negatively correlated, but nonlinear payoffs prevent them from cancelling out completely. 
+
+Again with 10,000 paths:
+
+- there is now a variance reduction of 49.56% for calls and 42.31% for puts
+- across the full convergence experiment, average reductions were ~ 50.29% for calls and 41.55% for puts
+- SE reductions of ~ 29% and 24% respectively
+- convergence slope stays at ~ −0.5 (antithetic pairing only shifts the log–log error curve down)
+
+This is the kind of efficiency improvement I wanted to investigate through boundary-weighted regression.
+
 ### American options and the binomial tree
 American options add a decision: at every moment, the holder must judge whether exercising beats retaining the remaining optionality. Mathematically this is an optimal stopping problem,
 $$
