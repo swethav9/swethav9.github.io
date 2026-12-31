@@ -111,20 +111,27 @@ Stopping time $$\tau$$ is decided using only historical information, not the who
 
 I modeled this with a Cox–Ross–Rubinstein binomial tree, solving the discrete approximation by backward induction. Dividing maturity into $$n$$ steps of $$\Delta t = T/n$$, the price fluctuates either up or down at each step, by a factor of $$u = e^{\sigma\sqrt{\Delta t}}$$ or $$d = e^{-\sigma\sqrt{\Delta t}}$$.
 
-producing log-price moves of magnitude $$\sigma\sqrt{\Delta t}$$ that match GBM's variance over one interval to leading order. Their reciprocal relationship ($$ud = 1$$) makes the tree recombine: up-then-down reaches the same node as down-then-up. The risk-neutral up probability,
-$$
-p = \frac{e^{r\Delta t} - d}{u - d},
-$$
-is chosen so the expected growth over one step matches the risk-free rate: $$pu + (1-p)d = e^{r\Delta t}$$. At maturity each node is worth its payoff; moving backwards, each node's continuation value is the discounted risk-neutral expectation of its successors,
-$$
-H_{i,j} = e^{-r\Delta t}\left[pV_{i+1,j+1} + (1-p)V_{i+1,j}\right],
-$$
-and for an American put I compared continuation against immediate exercise:
-$$
-V_{i,j} = \max\left\{(K - S_{i,j})^+, \; H_{i,j}\right\}
-$$
-Higher volatility raises the value of waiting, by preserving the chance of further declines; higher rates raise the benefit of receiving the strike early. Where those incentives balance defines the optimal exercise boundary, $$K - S^(t) = H_t(S^(t))$$. My 200-step tree gives an American put of 6.0864 and an early-exercise premium of 0.5228 over the European price from the same tree — the premium isolates the value of exercise flexibility itself.
-This is the central connection to my research. The tree computes continuation values directly from successor nodes. LSMC approximates them by regression, so prediction errors can change exercise decisions. Everything after this layer is about controlling that error.
+This gives log-price moves of $$\sigma\sqrt{\Delta t}$$ that match GBM's variance. Opposite movements are reciprocals ($$ud = 1$$), which is important as now the order in which the up/down movements happen is interchangable. 
+
+$$\{P}^{\mathbb{Q}}$$ (up) = p = \frac{e^{r\Delta t} - d}{u - d}$$
+
+$$pu + (1-p)d = e^{r\Delta t}$$
+
+At maturity, each node is worth its payoff; moving backwards, each node's continuation value is the discounted (risk-neutral) expectation of future steps:
+
+$$H_{i,j} = e^{-r\Delta t}\left[pV_{i+1,j+1} + (1-p)V_{i+1,j}\right]$$
+
+For an American put I compared continuation value against immediate exercise value:
+
+$$V_{i,j} = \max\left\{(K - S_{i,j})^+, \; H_{i,j}\right\}$$
+
+The optimal exercise boundary is the sweet spot between the value of waiting and the benefit of execrixsing immediately.
+
+$$K - S^(t) = H_t(S^(t))$$ 
+
+My 200-step tree gives an American put of 6.0864 and an early-exercise premium of 0.5228 over the European price from the same tree, which is the central connection to my research. The tree computes continuation values directly from successor nodes. LSMC approximates this by regression, so prediction errors can change exercise decisions. 
+
+Everything after this is about controlling that error.
 
 ### Binomial tree convergence research
 A finite tree approximates both continuous price dynamics and continuous exercise opportunities, so I investigated how its error behaves as the lattice refines. For European options, Black–Scholes gives an exact reference, and my benchmark error behaves as
