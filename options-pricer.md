@@ -141,16 +141,21 @@ $$E_n = \left|V_n^{\mathrm{CRR}} - V_{\mathrm{BS}}\right| \approx \frac{c}{n}$$
 - The CRR tree matches GBM's local drift and variance, and the accumulated discretization error approximately first-order. Doubling the steps roughly halves the error, giving an expected log-error slope of −1.
 - I also observed an odd–even oscillation from the alignment of terminal nodes $$S$$. At the at-the-money benchmark, an even number of steps places a terminal node at $$K$$, where the payoff has a kink. An odd number places the strike between two nodes. This gives alternating errors.
   - At 199 steps for example, European put error was +0.00881, at 200 steps −0.00999. Fitting odd and even sequences separately isolates convergence from oscillation: slopes of −0.9994 (even) and −1.0005 (odd), closely matching the theoretical value.
-  - There are no exact benchmarks for American puts, so I tracked how early-exercise premium stabilized as $$N$$ -> $$\infinity$$. It is 0.62791 at 10 steps, 0.52285 at 200, 0.51746 at 2000. However, this is numerical stabilization, not measured convergence to a known value.
+- There are no exact benchmarks for American puts, so I tracked how early-exercise premium stabilized as $$N$$ -> $$\infinity$$. It is 0.62791 at 10 steps, 0.52285 at 200, 0.51746 at 2000. However, this is numerical stabilization, not measured convergence to a known value.
 
 ### greeks and numerical differentiation
 
-I calculated the Greeks to understand how option values respond to changing market conditions, and how those sensitivities become hedging decisions. With $$\phi$$ the standard normal density, the analytical European Greeks include
-$$
-\Delta_C = \Phi(d_1), \qquad \Delta_P = \Phi(d_1) - 1, \qquad \Gamma = \frac{\phi(d_1)}{S_0\sigma\sqrt{T}}, \qquad \nu = S_0\phi(d_1)\sqrt{T}
-$$
-Delta is directional exposure — the stock position for a locally Delta-neutral hedge. Gamma measures how rapidly that hedge must change. Vega's dependence on $$\phi(d_1)$$ reflects volatility exposure concentrating near the strike, where exercise is most uncertain. Theta and Rho capture sensitivity to time decay and interest rates. My benchmark gives call Delta 0.636831, put Delta −0.363169, and Gamma 0.018762; note $$\Delta_C - \Delta_P = 1$$, another parity check.
-I independently approximated the same derivatives by central finite differences — repricing either side of a small bump $$h$$ — and by Monte Carlo. Bump size is its own numerical trade-off: large bumps add approximation error, small bumps amplify floating-point and sampling noise. For Monte Carlo Greeks I reused identical random shocks across bumped valuations (common random numbers), so the two valuations are positively correlated and the variance of their difference falls. That same principle will let me compare competing exercise policies precisely on shared out-of-sample paths. All ten analytical Greeks fell inside the Monte Carlo 95% intervals.
+With standard normal density $$\phi$$, the analytical European Greeks include:
+
+$$\Delta_C = \Phi(d_1), \qquad \Delta_P = \Phi(d_1) - 1, \qquad \Gamma = \frac{\phi(d_1)}{S_0\sigma\sqrt{T}}, \qquad \nu = S_0\phi(d_1)\sqrt{T}$$
+
+Vega's dependence on $$\phi(d_1)$$ shows how volatility exposure is concentrated near the strike, where exercise timing is the most uncertain. 
+
+Theta and Rho measure sensitivity to time decay and interest rates. My benchmark gives $$\Delta_C$$ = 0.636831, $$\Delta_P$$ = −0.363169, $$\Gamma$$ = 0.018762. A simple parity check shows these are viable numbers.
+
+I also approximated the derivatives using central finite differences (pricing on both sides of a bump $$h$$) and Monte Carlo. 
+- Bump size comes with error as well. Large bumps add approximation error while small bumps heighten floating-point & sampling noise.
+- For MC Greeks I reused identical random shocks across bumped valuations (common random numbers), so the two valuations are positively correlated and variance of their difference falls.  All ten analytical Greeks were inside the Monte Carlo 95% intervals.
 
 ### Convergence synthesis — accuracy per unit of computation
 The experiments revealed two fundamentally different error sources. Monte Carlo error is statistical: the European GBM estimator is unbiased, standard error falls as $$O(N^{-1/2})$$, and the exponent is largely insensitive to the dimension of the state space. Tree error is deterministic discretisation: systematic, falling as $$O(n^{-1})$$ in my benchmark.
