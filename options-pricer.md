@@ -68,7 +68,7 @@ Standard deviation $$s_Y$$ shows dispersion across individual payoffs, while $$\
 
 I wanted to know how reliably pricing errors decrease as computational effort increases. For i.i.d payoffs with variance $$\sigma_Y^2$$, 
 
-$$\sigma_Y^2/N$$
+$$\mathrm{Var}(\hat{V}_N) = \frac{\sigma_Y^2}{N}$$
 
 $$SE(\hat{V}_N) = \frac{\sigma_Y}{\sqrt{N}} = O(N^{-1/2})$$
 
