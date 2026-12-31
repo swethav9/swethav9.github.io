@@ -157,20 +157,25 @@ I also approximated the derivatives using central finite differences (pricing on
 - Bump size comes with error as well. Large bumps add approximation error while small bumps heighten floating-point & sampling noise.
 - For MC Greeks I reused identical random shocks across bumped valuations (common random numbers), so the two valuations are positively correlated and variance of their difference falls.  All ten analytical Greeks were inside the Monte Carlo 95% intervals.
 
-### Convergence synthesis — accuracy per unit of computation
-The experiments revealed two fundamentally different error sources. Monte Carlo error is statistical: the European GBM estimator is unbiased, standard error falls as $$O(N^{-1/2})$$, and the exponent is largely insensitive to the dimension of the state space. Tree error is deterministic discretisation: systematic, falling as $$O(n^{-1})$$ in my benchmark.
-Comparing exponents alone suggests the tree converges faster. But efficiency also depends on the cost of resolution. Direct terminal-price Monte Carlo needs roughly linear work, $$W_{\mathrm{MC}} = O(N)$$. A recombining tree processes a growing number of nodes per level, $$W_{\mathrm{CRR}} = O(n^2)$$. Halving Monte Carlo error takes about four times the paths; halving tree error takes twice the steps, which is also roughly four times the node calculations. Expressed against computational work $$W$$, both error relationships scale as
-$$
-E(W) = O(W^{-1/2})
-$$
-That comparison is about asymptotic operation counts — actual runtime still depends on implementation, error constants, and hardware. The distinction sharpens under stochastic volatility: adding variance as a second state variable makes lattices substantially more complex, while Monte Carlo absorbs extra stochastic factors and keeps its sampling-rate exponent.
-The antithetic experiment showed improvement without a faster rate. In a general error relationship $$E(N) \approx cN^{-\alpha}$$, the coefficient $$c$$ sets the height of the log-error curve and $$\alpha$$ its steepness. Reducing $$c$$ buys accuracy at the same sample size; increasing $$\alpha$$ improves how fast extra computation pays off. Boundary-weighted regression primarily targets accuracy of the estimated exercise policy at a given training budget — whether it also improves the empirical exponent is an open question my research is designed to answer.
+### convergence synthesis & accuracy per unit of computation
 
-### What Layer 1 establishes, and what comes next
-Layer 1 establishes a constant-volatility framework where exact results (Black–Scholes, parity), statistical estimates (Monte Carlo with confidence intervals), and numerical approximations (the tree) are clearly separated and cross-checked. The next stage introduces Heston stochastic volatility:
-$$
-dS_t = rS_t\,dt + \sqrt{v_t}S_t\,dW_t^S, \qquad dv_t = \kappa(\theta - v_t)\,dt + \xi\sqrt{v_t}\,dW_t^v, \qquad dW_t^S dW_t^v = \rho\,dt
-$$
-Instantaneous variance $$v_t$$ mean-reverts to $$\theta$$ at speed $$\kappa$$; $$\xi$$ controls variance-of-variance, and $$\rho$$ captures dependence between price and variance shocks. The exercise boundary becomes a surface $$S^*(t, v)$$: two paths at the same stock price can now have different optimal decisions. Heston still has a semi-analytical European solution, but American exercise needs a numerical optimal-stopping method, so I will use LSMC to approximate the conditional continuation value $$H_t(S_t, v_t)$$ by regression.
+The experiments showed 2 different error sources.
+
+- statistical Monte Carlo error: with the unbiased European GBM estimator, $$SE$$ falls as $$O(N^{-1/2})$$, and the exponent is largely insensitive to the dimension of the state space.
+- Tree error is deterministic discretization: systematic and falling as $$O(n^{-1})$$.
+  
+Looking at just the exponents, the tree looks to be converging faster. But efficiency is the error per unit of work, and this work scales differently for the methods.
+- Direct Monte Carlo uses linear work, $$W_{\mathrm{MC}} = O(N)$$. Having error requires 4x the number of paths
+- A recombining tree has a growing number of nodes per level, $$W_{\mathrm{CRR}} = O(n^2)$$. Having tree error takes 2x the number of paths, but this is ~4x the node calculations.
+
+So against against total work $$W$$, both errors scale as $$E(W) = O(W^{-1/2})$$. The tree's faster rate is eaten by quadratic cost.
+
+This cost increases with stochastic volatility. Adding variance as a second state variable makes the lattices more complex, while Monte Carlo absorbs extra stochastic factors and uses the same sampling-rate exponent.
+
+In general error = $$E(N) \approx cN^{-\alpha}$$, the coefficient $$c$$ sets the height of the log-error curve and $$\alpha$$ its steepness. Reducing $$c$$ increases accuracy at the same sample size, while increasing $$\alpha$$ improves computation efficiency. 
+
+Boundary-weighted regression mostly targets accuracy of the estimated exercise problem. I will check if it also improves the exponent of the model.
+
+Next, I will introduce Heston volatility. Heston has a semi-analytical European solution, but American exercise will need a numerical optimal-stopping method, for which I will use Least-Squares Monte Carlo to measure the conditional continuation value $$H_t(S_t, v_t)$$ by regression.
 
 [← Back to home](/)
