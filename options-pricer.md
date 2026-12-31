@@ -10,7 +10,6 @@ When building this pricer, I wanted to not only model value American options (ea
 [Code on GitHub](https://github.com/swethav9/american-options-pricer)
 
 I then investigate the different volatility constraints and market conditions under which boundary-weighted regression improves the out-of-sample pricing accuracy and efficiency of LSMC for American puts under stochastic volatility. 
-
 ### setting up the model
 I first started with a constant-volatility model to find benchmark values and optimal exercise, and measure numerical convergence before adding in stochastic volatility and regression layers. 
 I modeled the stock using geometric Brownian motion (GBM) under the risk-neutral measure $$\mathbb{Q}$$:
@@ -113,7 +112,7 @@ I modeled this with a Cox–Ross–Rubinstein binomial tree, solving the discret
 
 This gives log-price moves of $$\sigma\sqrt{\Delta t}$$ that match GBM's variance. Opposite movements are reciprocals ($$ud = 1$$), which is important as now the order in which the up/down movements happen is interchangable. 
 
-$$\{P}^{\mathbb{Q}}$$ (up) = p = \frac{e^{r\Delta t} - d}{u - d}$$
+$$\mathbb{P}^{\mathbb{Q}}(\text{up}) = p = \frac{e^{r\Delta t} - d}{u - d}$$
 
 $$pu + (1-p)d = e^{r\Delta t}$$
 
@@ -125,9 +124,9 @@ For an American put I compared continuation value against immediate exercise val
 
 $$V_{i,j} = \max\left\{(K - S_{i,j})^+, \; H_{i,j}\right\}$$
 
-The optimal exercise boundary is the sweet spot between the value of waiting and the benefit of execrixsing immediately.
+The optimal exercise boundary is the sweet spot between the value of waiting and the benefit of exercising immediately.
 
-$$K - S^(t) = H_t(S^(t))$$ 
+$$K - S^*(t) = H_t(S^*(t))$$ 
 
 My 200-step tree gives an American put of 6.0864 and an early-exercise premium of 0.5228 over the European price from the same tree, which is the central connection to my research. The tree computes continuation values directly from successor nodes. LSMC approximates this by regression, so prediction errors can change exercise decisions. 
 
