@@ -132,16 +132,19 @@ My 200-step tree gives an American put of 6.0864 and an early-exercise premium o
 
 Everything after this is about controlling that error.
 
-### Binomial tree convergence research
-A finite tree approximates both continuous price dynamics and continuous exercise opportunities, so I investigated how its error behaves as the lattice refines. For European options, Black–Scholes gives an exact reference, and my benchmark error behaves as
-$$
-E_n = \left|V_n^{\mathrm{CRR}} - V_{\mathrm{BS}}\right| \approx \frac{c}{n}
-$$
-The CRR construction matches GBM's local drift and variance, and the accumulated discretisation error for this vanilla problem is approximately first-order: doubling the steps roughly halves the error, giving an expected log-error slope of −1.
-I also observed an odd–even oscillation from the alignment of terminal nodes with the strike. In my at-the-money benchmark, an even number of steps places a terminal node exactly at $$K$$, where the payoff has a kink; an odd number places the strike between two nodes. The two configurations approximate that kink differently, producing alternating errors — at 199 steps the European put error was +0.00881, at 200 steps −0.00999. Fitting odd and even sequences separately isolates convergence from oscillation: slopes of −0.9994 (even) and −1.0005 (odd), closely matching the theoretical first-order rate.
-For the American put there is no exact benchmark, so I tracked stabilisation of the early-exercise premium instead: 0.62791 at 10 steps, 0.52285 at 200, 0.51746 at 2000. That is numerical stabilisation, not measured convergence to a known price — and I keep the language honest about the difference. The refined tree will serve as my constant-volatility reference for LSMC; matching exercise grids across methods will help separate regression error from exercise-discretisation error.
+### binomial tree convergence research
 
-### Greeks and numerical differentiation
+A finite tree approximates continuous price dynamics and exercise opportunities, so I investigated how its error progresses. For European options, Black–Scholes gives us an exact benchmark error:
+
+$$E_n = \left|V_n^{\mathrm{CRR}} - V_{\mathrm{BS}}\right| \approx \frac{c}{n}$$
+
+- The CRR tree matches GBM's local drift and variance, and the accumulated discretization error approximately first-order. Doubling the steps roughly halves the error, giving an expected log-error slope of −1.
+- I also observed an odd–even oscillation from the alignment of terminal nodes $$S$$. At the at-the-money benchmark, an even number of steps places a terminal node at $$K$$, where the payoff has a kink. An odd number places the strike between two nodes. This gives alternating errors.
+  - At 199 steps for example, European put error was +0.00881, at 200 steps −0.00999. Fitting odd and even sequences separately isolates convergence from oscillation: slopes of −0.9994 (even) and −1.0005 (odd), closely matching the theoretical value.
+  - There are no exact benchmarks for American puts, so I tracked how early-exercise premium stabilized as $$N$$ -> $$\infinity$$. It is 0.62791 at 10 steps, 0.52285 at 200, 0.51746 at 2000. However, this is numerical stabilization, not measured convergence to a known value.
+
+### greeks and numerical differentiation
+
 I calculated the Greeks to understand how option values respond to changing market conditions, and how those sensitivities become hedging decisions. With $$\phi$$ the standard normal density, the analytical European Greeks include
 $$
 \Delta_C = \Phi(d_1), \qquad \Delta_P = \Phi(d_1) - 1, \qquad \Gamma = \frac{\phi(d_1)}{S_0\sigma\sqrt{T}}, \qquad \nu = S_0\phi(d_1)\sqrt{T}
